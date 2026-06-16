@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onay Ticket Template</title>
+    <style>
+        :root {
+            --bg-color: #f4f4f4;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-secondary: #8e8e93;
+            --onay-green: #4caf50;
+            --grid-bg: #f9f9f9;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .phone-screen {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card-bg);
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        /* Шапка */
+        .header {
+            padding: 20px;
+            text-align: left;
+            font-size: 15px;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn { font-size: 20px; cursor: pointer; }
+
+        /* Статус */
+        .status-container {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .check-circle {
+            width: 55px;
+            height: 55px;
+            background-color: var(--onay-green);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 30px;
+        }
+
+        .status-title {
+            font-size: 19px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        .timer {
+            font-size: 42px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Сетка данных */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background-color: #eee; /* Цвет линий разделения */
+            margin: 0 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .info-item {
+            background-color: var(--grid-bg);
+            padding: 12px 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .value {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        /* QR Секция */
+        .qr-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .qr-container img {
+            width: 160px;
+            height: 160px;
+            filter: contrast(1.1);
+        }
+
+        /* Нижняя полоска навигации */
+        .nav-hint {
+            width: 40%;
+            height: 5px;
+            background: #ddd;
+            border-radius: 10px;
+            margin: 25px auto 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-screen">
+    <div class="header">
+        <span>Onay. Оплата проезда по QR и по коду транспорта</span>
+        <span class="close-btn">✕</span>
+    </div>
+
+    <div class="status-container">
+        <div class="check-circle">✓</div>
+        <div class="status-title">Билет активен</div>
+        <div class="timer" id="timer">01:59:59</div>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-item">
+            <span class="label">Дата оплаты</span>
+            <span class="value" id="current-date">--.--.----</span>
+        </div>
+        <div class="info-item">
+            <span class="label">Время оплаты</span>
+            <span class="value" id="current-time">--:--</span>
+        </div>
+        <div class="info-item">
+            <span class="label">Стоимость</span>
+            <span class="value">100 ₸</span>
+        </div>
+        <div class="info-item">
+            <span class="label">Номер маршрута</span>
+            <span class="value">6E</span>
+        </div>
+        <div class="info-item">
+            <span class="label">Госномер транспорта</span>
+            <span class="value">918BO09</span>
+        </div>
+        <div class="info-item">
+            <span class="label">Билет</span>
+            <span class="value">NMCKV</span>
+        </div>
+    </div>
+
+    <div class="qr-container">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=ONAY-NMCKV-TICKET" alt="QR Code">
+    </div>
+
+    <div class="nav-hint"></div>
+</div>
+
+<script>
+    // 1. Установка текущей даты и времени (имитация момента покупки)
+    function setInitialData() {
+        const now = new Date();
+        const d = String(now.getDate()).padStart(2, '0');
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const y = now.getFullYear();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+
+        document.getElementById('current-date').textContent = `${d}.${m}.${y}`;
+        document.getElementById('current-time').textContent = `${hh}:${mm}`;
+    }
+
+    // 2. Логика обратного отсчета (2 часа)
+    function startCountdown(durationInSeconds) {
+        let timer = durationInSeconds;
+        const display = document.getElementById('timer');
+
+        const interval = setInterval(() => {
+            let hours = Math.floor(timer / 3600);
+            let minutes = Math.floor((timer % 3600) / 60);
+            let seconds = Math.floor(timer % 60);
+
+            display.textContent = 
+                String(hours).padStart(2, '0') + ":" + 
+                String(minutes).padStart(2, '0') + ":" + 
+                String(seconds).padStart(2, '0');
+
+            if (--timer < 0) {
+                clearInterval(interval);
+                display.textContent = "00:00:00";
+            }
+        }, 1000);
+    }
+
+    // Запуск
+    setInitialData();
+    startCountdown(7199); // 1 час 59 минут 59 секунд
+</script>
+
+</body>
+</html>
